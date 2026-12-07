@@ -145,7 +145,7 @@ ruster-shield/
 
 ## 📡 API Endpoints
 
-**Base URL:** `https://yelling-patience-nirvagold-0a943e82.koyeb.app`
+**Base URL:** `http://localhost:8080`
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
@@ -157,7 +157,7 @@ ruster-shield/
 
 ### Example Request
 ```bash
-curl -X POST https://yelling-patience-nirvagold-0a943e82.koyeb.app/v1/honeypot/check \
+curl -X POST http://localhost:8080/v1/honeypot/check \
   -H "Content-Type: application/json" \
   -d '{"token_address": "0x...", "chain_id": 56}'
 ```

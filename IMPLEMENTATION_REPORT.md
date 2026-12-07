@@ -4,7 +4,7 @@
 **Project:** Ruster Shield (Rust-REVM)  
 **Date:** January 2026  
 **Branch:** `feature/token-info`  
-**Live API:** https://yelling-patience-nirvagold-0a943e82.koyeb.app  
+**Live API:** http://localhost:8080  
 **Website:** https://nirvagold.github.io/Rust-REVM/
 
 ---
@@ -382,7 +382,7 @@ import requests
 
 def check_token(address: str) -> dict:
     response = requests.post(
-        "https://yelling-patience-nirvagold-0a943e82.koyeb.app/v1/honeypot/check",
+        "http://localhost:8080/v1/honeypot/check",
         json={"token_address": address}
     )
     return response.json()
@@ -394,7 +394,7 @@ print(f"Risk: {result['data']['risk_score']}/100")
 
 ### cURL
 ```bash
-curl -X POST https://yelling-patience-nirvagold-0a943e82.koyeb.app/v1/honeypot/check \
+curl -X POST http://localhost:8080/v1/honeypot/check \
   -H "Content-Type: application/json" \
   -d '{"token_address": "0x..."}'
 ```

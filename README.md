@@ -11,7 +11,7 @@
 [![Rust](https://img.shields.io/badge/rust-nightly-orange.svg)](https://www.rust-lang.org)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[**🌐 Live Demo**](https://nirvagold.github.io/Rust-REVM/) • [**📖 API Docs**](#-api-endpoints) • [**🐳 Docker**](https://hub.docker.com/r/septianff73/ruster-api)
+[**🌐 Interactive Demo**](https://nirvagold.github.io/Rust-REVM/) • [**📖 API Docs**](#-api-endpoints) • [**🐳 Docker**](https://hub.docker.com/r/septianff73/ruster-api)
 
 </div>
 
@@ -45,15 +45,22 @@ Ruster Shield is a **real-time honeypot detection API** that protects traders fr
 
 ## 🚀 Quick Start
 
-### Option 1: Use Public API (Recommended)
+### Option 1: Run Locally with Docker (Recommended)
 
 ```bash
-curl -X POST https://yelling-patience-nirvagold-0a943e82.koyeb.app/v1/honeypot/check \
+# start the API (no Alchemy key needed — falls back to public RPCs)
+docker run -d --name ruster-api -p 8080:8080 septianff73/ruster-api:latest
+
+# try it
+curl -X POST http://localhost:8080/v1/honeypot/check \
   -H "Content-Type: application/json" \
   -d '{"token_address": "0xdAC17F958D2ee523a2206206994597C13D831ec7", "chain_id": 1}'
 ```
 
-### Option 2: Docker
+The interactive demo at [nirvagold.github.io/Rust-REVM](https://nirvagold.github.io/Rust-REVM/)
+talks to this local instance (the API enables CORS for it).
+
+### Option 2: Docker + Alchemy Key (faster, higher rate limits)
 
 ```bash
 docker pull septianff73/ruster-api:latest
@@ -82,7 +89,7 @@ cargo run --release --bin ruster_api
 
 ## 📡 API Endpoints
 
-**Base URL:** `https://yelling-patience-nirvagold-0a943e82.koyeb.app`
+**Base URL:** `http://localhost:8080` (your local instance — start it in Quick Start Option 1)
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
@@ -96,12 +103,12 @@ cargo run --release --bin ruster_api
 
 ```bash
 # EVM Token (auto-detect chain)
-curl -X POST https://yelling-patience-nirvagold-0a943e82.koyeb.app/v1/honeypot/check \
+curl -X POST http://localhost:8080/v1/honeypot/check \
   -H "Content-Type: application/json" \
   -d '{"token_address": "0x...", "chain_id": 56}'
 
 # Solana Token
-curl -X POST https://yelling-patience-nirvagold-0a943e82.koyeb.app/v1/honeypot/check \
+curl -X POST http://localhost:8080/v1/honeypot/check \
   -H "Content-Type: application/json" \
   -d '{"token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"}'
 ```
@@ -152,7 +159,7 @@ curl -X POST https://yelling-patience-nirvagold-0a943e82.koyeb.app/v1/honeypot/c
 ```python
 import requests
 
-API_URL = "https://yelling-patience-nirvagold-0a943e82.koyeb.app"
+API_URL = "http://localhost:8080"
 
 def check_token(address: str, chain_id: int = 0) -> dict:
     """Check if token is honeypot. chain_id=0 for auto-detect."""
@@ -175,7 +182,7 @@ if result["success"]:
 ### JavaScript/TypeScript
 
 ```typescript
-const API_URL = "https://yelling-patience-nirvagold-0a943e82.koyeb.app";
+const API_URL = "http://localhost:8080";
 
 async function checkToken(address: string, chainId = 0) {
   const response = await fetch(`${API_URL}/v1/honeypot/check`, {
@@ -277,7 +284,7 @@ ruster-shield/
 | Async Runtime | Tokio |
 | RPC Client | Alloy 0.8 |
 | Cache | DashMap (5min TTL) |
-| Deployment | Docker + Koyeb |
+| Deployment | Docker (self-hosted) |
 | CI/CD | GitHub Actions |
 
 ---
