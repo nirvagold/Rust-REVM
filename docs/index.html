@@ -632,7 +632,11 @@
         // Local demo mode: the API runs on YOUR machine at localhost:8080.
         // (API sends CORS allow-origin:* and browsers let https pages call http://localhost.)
         // Start it: docker run -d -p 8080:8080 septianff73/ruster-api:latest
-        const API_BASE = 'http://localhost:8080';
+        // Local-first: when this page is served FROM localhost (deploy/local-demo),
+        // call the API same-origin (no CORS, no local-network blocks, any browser).
+        // From github.io it points at the visitor's own local instance at :8080
+        // (Firefox/Safari allow https->localhost; Chrome blocks it by policy).
+        const API_BASE = ['localhost','127.0.0.1'].includes(location.hostname) ? '' : 'http://localhost:8080';
 
         // Tab switching
         function showTab(tabName) {
@@ -836,7 +840,7 @@
                             <div class="text-4xl mb-4">🔌</div>
                             <h3 class="text-lg font-semibold text-neon-red mb-2">Connection Error</h3>
                             <p class="text-gray-400 text-sm">${errorMsg}</p>
-                            <p class="text-xs text-gray-600 mt-2">Start the local API first: <code class="text-neon-green">docker run -d -p 8080:8080 septianff73/ruster-api:latest</code></p>
+                            <p class="text-xs text-gray-600 mt-2">Start the local API first: <code class="text-neon-green">docker run -d -p 8080:8080 septianff73/ruster-api:latest</code><br>If it is already running, your browser may block https&#8594;localhost calls (Chrome) &#8212; use Firefox, or serve the demo locally with <code class="text-neon-green">deploy/local-demo</code>.</p>
                         </div>
                     </div>
                 `;

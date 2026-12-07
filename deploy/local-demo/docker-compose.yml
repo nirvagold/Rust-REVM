@@ -1,0 +1,25 @@
+# Full interactive demo in one command — API + demo page on a single origin.
+#   docker compose -f deploy/local-demo/docker-compose.yml up -d
+#   open http://localhost:8090
+# (API stays reachable directly at http://localhost:8080 for curl/SDK use.)
+services:
+  ruster-api:
+    image: septianff73/ruster-api:latest
+    container_name: ruster-api
+    restart: unless-stopped
+    mem_limit: 300m
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  ruster-demo:
+    image: nginx:alpine
+    container_name: ruster-demo
+    restart: unless-stopped
+    depends_on:
+      - ruster-api
+    ports:
+      - "127.0.0.1:8090:80"
+    volumes:
+      # relative to this compose file -> repo root/docs
+      - ../../docs:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

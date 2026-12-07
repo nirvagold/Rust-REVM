@@ -58,7 +58,14 @@ curl -X POST http://localhost:8080/v1/honeypot/check \
 ```
 
 The interactive demo at [nirvagold.github.io/Rust-REVM](https://nirvagold.github.io/Rust-REVM/)
-talks to this local instance (the API enables CORS for it).
+talks to this local instance in Firefox/Safari. Chrome blocks https&#8594;localhost calls,
+so the repo also ships a bundled local demo server (API + demo page, one origin, any browser):
+
+```bash
+git clone https://github.com/nirvagold/Rust-REVM.git && cd Rust-REVM
+docker compose -f deploy/local-demo/docker-compose.yml up -d
+# open http://localhost:8090
+```
 
 ### Option 2: Docker + Alchemy Key (faster, higher rate limits)
 
